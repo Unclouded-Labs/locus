@@ -1,0 +1,10 @@
+intent: Look up a status condition by type
+change: extension
+placement:
+  - owner: setpoint.model
+    responsibility: Match status conditions by type.
+    action: extend
+    today: src/model.rs
+supporting:
+  - component: setpoint.api
+    role: Expose Status through its existing public re-export.

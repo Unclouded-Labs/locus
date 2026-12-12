@@ -1,0 +1,9 @@
+[scan]
+include = ["src/**", "services/**"]
+exclude = ["target/**"]
+
+[[rules]]
+kind = "forbid_dependency"
+from_boundary = "domain"
+to_boundary = "infrastructure"
+reason = "Domain logic must not depend directly on infrastructure."

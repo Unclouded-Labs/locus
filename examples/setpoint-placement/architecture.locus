@@ -1,0 +1,16 @@
+# The four module entry points covered by this example.
+# @locus component: setpoint.api
+# @locus responsibility: Re-export the public model, runtime, and store types.
+# @locus depends: setpoint.model
+# @locus depends: setpoint.runtime
+# @locus depends: setpoint.store
+
+# @locus component: setpoint.model
+# @locus responsibility: Match status conditions by type.
+
+# @locus component: setpoint.runtime
+# @locus depends: setpoint.model
+# @locus depends: setpoint.store
+
+# @locus component: setpoint.store
+# @locus depends: setpoint.model

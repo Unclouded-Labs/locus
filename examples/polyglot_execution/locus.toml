@@ -1,0 +1,23 @@
+[contract]
+map = "architecture.locus"
+sources = ["src/**", "services/**", "api/**"]
+
+[learning]
+enabled = false
+reason = "This fixture demonstrates polyglot source attribution."
+
+[[rules]]
+kind = "forbid_dependency"
+from_boundary = "resource_management"
+to_boundary = "api"
+reason = "Resource registry must remain decoupled from the external API gateway."
+
+[[rules]]
+kind = "forbid_dependency"
+from_boundary = "resource_management"
+to_boundary = "orchestration"
+reason = "Resource management must not depend back on orchestration."
+
+[[constraints]]
+boundary = "orchestration"
+description = "Scheduling decisions belong to orchestration."

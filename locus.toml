@@ -1,0 +1,56 @@
+[contract]
+map = "architecture.locus"
+sources = ["src/**", "scripts/**/*.sh", "tests/**/*.rs"]
+
+[skills]
+roots = ["skills/locus-verify", "skills/locus-critique"]
+
+[[skills.bindings]]
+component = "locus.procedural"
+skill = "locus-verify"
+required = true
+applies_to = ["implementation", "verification"]
+requires_dependencies = ["locus.analysis"]
+
+[[skills.bindings]]
+component = "locus.proposal"
+skill = "locus-critique"
+applies_to = ["evaluation", "critique"]
+
+[[rules]]
+kind = "forbid_dependency"
+from_boundary = "ingestion"
+to_boundary = "analysis"
+reason = "Scanner must not depend on architectural analysis."
+
+[[rules]]
+kind = "forbid_dependency"
+from_boundary = "ingestion"
+to_boundary = "presentation"
+reason = "Scanner must remain independent of CLI and output formatting."
+
+[[rules]]
+kind = "forbid_dependency"
+from_boundary = "model"
+to_boundary = "analysis"
+reason = "Core facts and graph model must not depend on analysis rules."
+
+[[rules]]
+kind = "forbid_dependency"
+from_boundary = "model"
+to_boundary = "presentation"
+reason = "Core facts and graph model must not depend on presentation."
+
+[[rules]]
+kind = "forbid_dependency"
+from_boundary = "analysis"
+to_boundary = "presentation"
+reason = "Architectural analysis must not depend on presentation or CLI."
+
+[[constraints]]
+boundary = "model"
+description = "Every architectural fact in the graph must retain its source file and line provenance."
+
+[[constraints]]
+boundary = "analysis"
+description = "Architectural findings must distinguish declared annotation evidence from unobserved implementation behavior."

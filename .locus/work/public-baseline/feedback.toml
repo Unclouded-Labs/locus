@@ -1,0 +1,3 @@
+outcome = "retain"
+conclusion = "The source distribution contains the mapped CLI, its installer, and the portable skill bundle."
+evidence = ["architecture.locus", "scripts/install.sh", "README.md"]

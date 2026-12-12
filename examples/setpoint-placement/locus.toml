@@ -1,0 +1,3 @@
+[contract]
+map = "architecture.locus"
+sources = ["src/lib.rs", "src/model.rs", "src/runtime/mod.rs", "src/store/mod.rs"]

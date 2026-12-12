@@ -1,0 +1,12 @@
+--- a/architecture.locus
++++ b/architecture.locus
+@@ -2,2 +2,3 @@
+ # @locus component: setpoint.api
++# @locus responsibility: Match status conditions by type.
+ # @locus responsibility: Re-export the public model, runtime, and store types.
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,2 +1,3 @@
+ // @locus component: setpoint.api
++// @locus responsibility: Match status conditions by type.
+ // @locus depends: setpoint.model

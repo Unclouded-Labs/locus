@@ -1,0 +1,37 @@
+# Authored example architecture.
+
+# @locus component: api.gateway
+# @locus description: Accepts external work submissions and routes them to orchestration.
+# @locus responsibility: Validate incoming job requests and delegate execution to the scheduler.
+# @locus owns: api.request_schema
+# @locus depends: execution.scheduler
+# @locus boundary: api
+
+# @locus component: execution.resource_registry
+# @locus description: Maintains known execution resources.
+# @locus responsibility: Track resource availability.
+# @locus owns: execution.resource_state
+# @locus boundary: resource_management
+
+# @locus component: execution.executor
+# @locus description: Executes dispatched tasks on local worker slots.
+# @locus responsibility: Run task workloads and report completion status.
+# @locus owns: execution.worker_pool
+# @locus implements: execution.executor_contract
+# @locus boundary: execution
+
+# @locus component: execution.scheduler
+# @locus description: Coordinates execution of submitted work.
+# @locus responsibility: Select an available execution resource.
+# @locus responsibility: Coordinate execution lifecycle.
+# @locus owns: execution.scheduling_policy
+# @locus depends: execution.resource_registry
+# @locus depends: execution.executor_contract
+# @locus boundary: orchestration
+# @locus constraint: Scheduling decisions belong to orchestration.
+
+# @locus component: execution.executor_contract
+# @locus kind: contract
+# @locus description: Execution contract invoked by the scheduler to run work units.
+# @locus responsibility: Define a uniform execution interface independent of backend runtime.
+# @locus boundary: orchestration

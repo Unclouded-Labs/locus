@@ -1,0 +1,206 @@
+# Locus architecture. Source files attest the responsibilities and relationships declared here.
+
+# @locus component: locus.analysis
+# @locus description: Evaluates the architectural graph and configured policies to produce deterministic, evidence-backed findings.
+# @locus responsibility: Detect duplicate identities, duplicate ownership, unresolved dependencies, unresolved contracts, dependency cycles, boundary violations, and invalid annotations.
+# @locus responsibility: Attach traceable source evidence to every architectural finding.
+# @locus responsibility: Diagnose boundary policy rules that refer to undeclared boundaries.
+# @locus owns: locus.architectural_findings
+# @locus depends: locus.graph
+# @locus depends: locus.facts
+# @locus depends: locus.config
+# @locus depends: locus.scanner
+# @locus boundary: analysis
+
+# @locus component: locus.config
+# @locus description: Parses and validates project scan settings and explicit architectural policy configurations.
+# @locus responsibility: Load project configuration from locus.toml or provide minimal defaults.
+# @locus responsibility: Represent explicit boundary rules and natural-language architectural constraints.
+# @locus owns: locus.policy_configuration
+# @locus boundary: policy
+
+# @locus component: locus.contract
+# @locus responsibility: Check source attribution and relationship annotations against the authored architecture.
+# @locus depends: locus.analysis
+# @locus depends: locus.config
+# @locus depends: locus.graph
+# @locus depends: locus.scanner
+# @locus boundary: analysis
+
+# @locus component: locus.export
+# @locus description: Formats the architectural graph, analysis report, and retrieved context for agents and humans.
+# @locus responsibility: Render hierarchical maps, boundary overviews with findings, deterministic JSON, and D2 diagrams.
+# @locus responsibility: Render locus check and locus context in human-readable text and structured JSON.
+# @locus responsibility: Render proposal diagnostics, projected findings, and graph differences.
+# @locus responsibility: Render Rust structural witnesses and their observation limits.
+# @locus responsibility: Show evidence support and observation scope for effective dependencies.
+# @locus owns: locus.output_formats
+# @locus depends: locus.graph
+# @locus depends: locus.analysis
+# @locus depends: locus.config
+# @locus depends: locus.query
+# @locus depends: locus.proposal
+# @locus depends: locus.observe
+# @locus depends: locus.facts
+# @locus boundary: presentation
+
+# @locus component: locus.facts
+# @locus description: Normalises extracted annotations into language-independent architectural facts with full source provenance.
+# @locus responsibility: Represent architectural facts independently of source language and comment format.
+# @locus responsibility: Preserve file, line range, origin type, raw declaration, subject, and target provenance for every fact.
+# @locus responsibility: Distinguish annotation and proposal evidence origins.
+# @locus responsibility: Define structural witness provenance and its observation scope.
+# @locus owns: locus.provenance
+# @locus owns: locus.architectural_facts
+# @locus depends: locus.scanner
+# @locus boundary: model
+
+# @locus component: locus.graph
+# @locus description: Constructs the in-memory architectural graph of entities and relationships from normalized facts.
+# @locus responsibility: Build component, concept, boundary, responsibility, and constraint entities.
+# @locus responsibility: Resolve cross-component relationships while retaining unresolved and conflicting declarations for analysis.
+# @locus responsibility: Recover declaration facts and their provenance from saved graph maps.
+# @locus responsibility: Associate recorded dependency knowledge and coverage with graph evidence.
+# @locus owns: locus.architectural_graph
+# @locus depends: locus.config
+# @locus depends: locus.facts
+# @locus boundary: model
+
+# @locus component: locus.workspace
+# @locus boundary: assembly
+# @locus responsibility: Load configuration and assemble source, facts, graph, and findings for one project.
+# @locus depends: locus.analysis
+# @locus depends: locus.config
+# @locus depends: locus.contract
+# @locus depends: locus.facts
+# @locus depends: locus.graph
+# @locus depends: locus.procedural
+# @locus depends: locus.scanner
+# @locus depends: locus.workspace_bundle
+
+# @locus component: locus.procedural
+# @locus boundary: analysis
+# @locus responsibility: Discover project skills and validate their applicability, assumptions, and evidence references.
+# @locus depends: locus.analysis
+# @locus depends: locus.config
+# @locus depends: locus.graph
+
+# @locus component: locus.learning
+# @locus boundary: analysis
+# @locus responsibility: Record work scope, skill context requests, and evidence-backed reconciliation outcomes.
+# @locus responsibility: Store work baselines, inspection evidence, and placement revisions.
+# @locus responsibility: Gate implementation on an accepted placement and have completion review it.
+# @locus responsibility: Decide what a work baseline observes and which observed dependencies are new at completion.
+# @locus responsibility: Detect work policy weakened after registration and require each change to be accounted for.
+# @locus depends: locus.analysis
+# @locus depends: locus.config
+# @locus depends: locus.graph
+# @locus depends: locus.observe
+# @locus depends: locus.procedural
+# @locus depends: locus.proposal
+# @locus depends: locus.scanner
+# @locus depends: locus.workspace
+# @locus depends: locus.workspace_bundle
+
+# @locus component: locus.workspace_bundle
+# @locus boundary: assembly
+# @locus responsibility: Carry the loaded workspace data consumed by graph commands and the observer.
+# @locus depends: locus.analysis
+# @locus depends: locus.config
+# @locus depends: locus.facts
+# @locus depends: locus.graph
+# @locus depends: locus.scanner
+
+# @locus component: locus.cli
+# @locus description: Exposes Locus commands for mapping, checking, and querying architectural context.
+# @locus responsibility: Parse CLI arguments and dispatch map, check, and context commands.
+# @locus responsibility: Return deterministic exit codes reflecting architectural findings.
+# @locus responsibility: Dispatch proposal evaluation and compare saved and later graphs.
+# @locus responsibility: Run the opt-in Rust structural observer on a selected crate.
+# @locus responsibility: Use one graph loading path for architecture and proposal commands.
+# @locus responsibility: Install the project-local onboarding guide and starter architecture files.
+# @locus depends: locus.config
+# @locus depends: locus.workspace
+# @locus depends: locus.workspace_bundle
+# @locus depends: locus.scanner
+# @locus depends: locus.facts
+# @locus depends: locus.graph
+# @locus depends: locus.analysis
+# @locus depends: locus.query
+# @locus depends: locus.export
+# @locus depends: locus.proposal
+# @locus depends: locus.learning
+# @locus depends: locus.observe
+# @locus boundary: presentation
+
+# @locus component: locus.observe
+# @locus description: Compares bounded Rust structural observations with declared dependencies.
+# @locus responsibility: Resolve selected Rust references between annotated source scopes.
+# @locus responsibility: Report declared and structural witnesses separately without changing the declared graph.
+# @locus responsibility: Build an effective dependency graph from explicitly accepted Rust witnesses and declarations.
+# @locus responsibility: Keep unresolved attribution and contract interpretation outside effective dependency support.
+# @locus owns: locus.structural_observation
+# @locus depends: locus.config
+# @locus depends: locus.workspace_bundle
+# @locus depends: locus.facts
+# @locus depends: locus.graph
+# @locus depends: locus.scanner
+# @locus boundary: analysis
+
+# @locus component: locus.proposal
+# @locus description: Validates architectural proposals, projects intended facts, and compares graph changes.
+# @locus responsibility: Validate and apply proposed operations to a hypothetical graph.
+# @locus responsibility: Evaluate projected architecture and distinguish semantic, declaration, and evidence changes.
+# @locus responsibility: Validate responsibility placements against a baseline and the inspection evidence.
+# @locus responsibility: Compare finished work with its accepted placement.
+# @locus responsibility: Raise advisory questions about heavily loaded or widely referenced owners.
+# @locus owns: locus.architectural_change_proposal
+# @locus depends: locus.facts
+# @locus depends: locus.graph
+# @locus depends: locus.analysis
+# @locus depends: locus.config
+# @locus depends: locus.scanner
+# @locus depends: locus.observe
+# @locus boundary: analysis
+
+# @locus component: locus.query
+# @locus description: Retrieves focused architectural context relevant to a component, concept, boundary, or development task.
+# @locus responsibility: Match queries against identifiers, responsibilities, concepts, boundaries, contracts, and constraints using exact identifiers and ranked lexical matching.
+# @locus responsibility: Identify the entity namespaces matched by an exact architectural ID.
+# @locus responsibility: Traverse incoming and outgoing graph relationships to assemble relevant architectural neighborhood and findings.
+# @locus owns: locus.context_query
+# @locus depends: locus.graph
+# @locus depends: locus.analysis
+# @locus depends: locus.config
+# @locus depends: locus.facts
+# @locus boundary: retrieval
+
+# @locus component: locus.scanner
+# @locus description: Discovers source files and extracts line-oriented architectural annotations without language-specific AST parsing.
+# @locus responsibility: Traverse project source tree deterministically according to scan include and exclude globs.
+# @locus responsibility: Extract contiguous @locus annotation blocks from line comments across programming languages.
+# @locus responsibility: Emit explicit diagnostics for malformed, unknown, or orphaned annotations.
+# @locus owns: locus.annotation_syntax
+# @locus depends: locus.config
+# @locus boundary: ingestion
+
+# @locus component: locus.install
+# @locus boundary: distribution
+# @locus responsibility: Build and install the CLI and copy the portable skills and references.
+# @locus responsibility: Embed the portable skill suite in the CLI for offline project onboarding.
+# @locus depends: locus.cli
+
+# @locus component: locus.integration_tests
+# @locus boundary: verification
+# @locus responsibility: Exercise architectural checks, graph navigation, and structural observation on disposable projects and bundled examples.
+# @locus depends: locus.analysis
+# @locus depends: locus.cli
+# @locus depends: locus.config
+# @locus depends: locus.export
+# @locus depends: locus.facts
+# @locus depends: locus.graph
+# @locus depends: locus.observe
+# @locus depends: locus.proposal
+# @locus depends: locus.query
+# @locus depends: locus.workspace
+# @locus depends: locus.workspace_bundle

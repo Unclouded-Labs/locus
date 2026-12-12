@@ -1,0 +1,38 @@
+{
+  "intent": "Establish the source baseline for the public 0.1 preview",
+  "component": "",
+  "activity": "onboarding",
+  "onboarding": true,
+  "placement_required": false,
+  "placed": [],
+  "generation": 1,
+  "before": {
+    "locus-critique": {
+      "revision": "1bcf9c187d9255ea",
+      "scope": [
+        [
+          "locus.proposal",
+          "critique"
+        ],
+        [
+          "locus.proposal",
+          "evaluation"
+        ]
+      ]
+    },
+    "locus-verify": {
+      "revision": "bb60ab3b4c1be3b3",
+      "scope": [
+        [
+          "locus.procedural",
+          "implementation"
+        ],
+        [
+          "locus.procedural",
+          "verification"
+        ]
+      ]
+    }
+  },
+  "required": []
+}

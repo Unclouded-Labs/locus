@@ -1,0 +1,60 @@
+{
+  "feedback": {
+    "outcome": "retain",
+    "conclusion": "The source distribution contains the mapped CLI, its installer, and the portable skill bundle.",
+    "evidence": [
+      "architecture.locus",
+      "scripts/install.sh",
+      "README.md"
+    ],
+    "skill": null,
+    "contradicts_skill": false
+  },
+  "generation": 1,
+  "state": {
+    "settings": "972f10cc338c6e84",
+    "implementation_settings": "ee0ad7a02a1ad357",
+    "files": {
+      "architecture.locus": "d24b3b64923a5965",
+      "scripts/install.sh": "12fc9c0b854e8ee0",
+      "skills/locus-critique/SKILL.md": "1bcf9c187d9255ea",
+      "skills/locus-verify/SKILL.md": "bb60ab3b4c1be3b3",
+      "src/analysis.rs": "f16375ee4110fa17",
+      "src/config.rs": "aff39b45dfdc2d18",
+      "src/contract.rs": "fa6395f6e1da53a6",
+      "src/export.rs": "9086c3902eac682e",
+      "src/facts/structural.rs": "cb1fa156d0b7cd4f",
+      "src/facts.rs": "d0cafe7b60c4a738",
+      "src/graph.rs": "ad8c8708270acffb",
+      "src/learning/checkpoint.rs": "91dd6633724169ef",
+      "src/learning/observation.rs": "7dd4a8beb37df2f2",
+      "src/learning/placement.rs": "fbe354eb069f2506",
+      "src/learning/policy.rs": "8b9d2a4096b8123d",
+      "src/learning.rs": "bde03ae2bde611d1",
+      "src/lib.rs": "f934216afcec1be5",
+      "src/main.rs": "399cde2eebb284e9",
+      "src/observe/rust/bindings.rs": "5c239b670d9cf91a",
+      "src/observe/rust/references.rs": "9dfdaf7123993756",
+      "src/observe/rust.rs": "eef178ab76c085b0",
+      "src/observe.rs": "d82b50aa1c12db2d",
+      "src/onboard/bundle_build.rs": "dd17c10795a47d90",
+      "src/onboard/guidance.rs": "cecd42120227385d",
+      "src/onboard/released.rs": "0eb0461e85c17f30",
+      "src/onboard.rs": "3f91c29459a2aa47",
+      "src/procedural.rs": "cf26659d229d9481",
+      "src/proposal/delta.rs": "8539676888f19493",
+      "src/proposal/placement.rs": "87633db074d073f7",
+      "src/proposal/removal.rs": "d141fbbf87c3d0d6",
+      "src/proposal.rs": "bbb5fc496fa6574a",
+      "src/query.rs": "ed4e18e96ea9d86f",
+      "src/scanner.rs": "4cb459cd3ca38772",
+      "src/work_command.rs": "bda811d9a290ccb0",
+      "tests/onboarding.rs": "e1d5eb4af8f1f03b",
+      "tests/placement.rs": "82cfa235dd214302",
+      "tests/support/mod.rs": "bd1a9a87ca44de34",
+      "tests/vertical_01.rs": "9864f13a54c51f67"
+    }
+  },
+  "reconciled": false,
+  "after_implementation": false
+}

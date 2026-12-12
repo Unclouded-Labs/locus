@@ -1,0 +1,32 @@
+--- a/src/model.rs
++++ b/src/model.rs
+@@ -1 +1,2 @@
+ // @locus component: setpoint.model
++// @locus responsibility: Match status conditions by type.
+@@ -117,2 +118,26 @@
+ impl<T> Status<T> {
++    /// Look up the current condition of the given type.
++    ///
++    /// ```
++    /// use chrono::Utc;
++    /// use setpoint::{Condition, ConditionStatus, Status};
++    ///
++    /// let mut status = Status::<()>::default();
++    /// status.set_condition(Condition {
++    ///     type_: "Ready".into(),
++    ///     status: ConditionStatus::True,
++    ///     reason: None,
++    ///     message: None,
++    ///     observed_generation: None,
++    ///     last_transition_time: Utc::now(),
++    /// });
++    /// assert_eq!(status.condition("Ready").unwrap().status, ConditionStatus::True);
++    /// assert!(status.condition("Missing").is_none());
++    /// ```
++    pub fn condition(&self, condition_type: &str) -> Option<&Condition> {
++        self.conditions
++            .iter()
++            .find(|condition| condition.type_ == condition_type)
++    }
++
+     /// Insert or replace a condition, preserving transition time unless its state changes.
