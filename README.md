@@ -12,19 +12,19 @@ that plan or a second component claiming the same responsibility.
 ## Install the Linux preview
 
 The source installer builds the CLI with Cargo and installs the matching agent
-skills. You need Rust, Cargo, and a C linker. Version **0.1.0-rc.2** was tested
-on x86-64 Linux with Rust 1.100.0. [Release notes](https://github.com/Unclouded-Labs/locus/releases/tag/v0.1.0-rc.2)
+skills. You need Rust, Cargo, and a C linker. Version **0.1.0-rc.3** was tested
+on x86-64 Linux with Rust 1.100.0. [Release notes](https://github.com/Unclouded-Labs/locus/releases/tag/v0.1.0-rc.3)
 
 ```sh
-curl -fLO https://github.com/Unclouded-Labs/locus/releases/download/v0.1.0-rc.2/locus-0.1.0-rc.2.tar.gz
-tar -xzf locus-0.1.0-rc.2.tar.gz
-cd locus-0.1.0-rc.2
+curl -fLO https://github.com/Unclouded-Labs/locus/releases/download/v0.1.0-rc.3/locus-0.1.0-rc.3.tar.gz
+tar -xzf locus-0.1.0-rc.3.tar.gz
+cd locus-0.1.0-rc.3
 sh scripts/install.sh
 export PATH="$HOME/.local/bin:$PATH"
 locus --version
 ```
 
-The version line should read `locus 0.1.0-rc.2`. To change the default
+The version line should read `locus 0.1.0-rc.3`. To change the default
 destinations, set `LOCUS_PREFIX` (defaults to `~/.local`) or
 `LOCUS_SKILLS_DIR` (defaults to `~/.agents/skills`) before running the installer.
 
