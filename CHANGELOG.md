@@ -31,4 +31,4 @@ placement pass. [Worked example](README.md#an-example-from-setpoint)
   observations when enabled. Overall behavioral conformance remains unverified.
 
 Feedback from a real change is welcome, especially where inspecting the map or
-recording the placement changed what you did. [Share feedback](https://github.com/ztripez/locus-preview/issues)
+recording the placement changed what you did. [Share feedback](https://github.com/Unclouded-Labs/locus/issues)

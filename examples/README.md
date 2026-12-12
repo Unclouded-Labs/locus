@@ -37,7 +37,7 @@ API the same responsibility in `src/lib.rs` and `architecture.locus`. The
 completion command reports `split_responsibility (setpoint.api)` and exits 1.
 The script removes those two declarations and repeats the command. The same
 placement now completes with four attributed files and zero findings.
-[Lookup patch](setpoint-placement/lookup.patch) · [Duplicate declaration](setpoint-placement/duplicate.patch) · [Recorded output](https://github.com/ztripez/locus-preview/releases/download/v0.1.0-rc.2/setpoint-0.1.1-placement.txt)
+[Lookup patch](setpoint-placement/lookup.patch) · [Duplicate declaration](setpoint-placement/duplicate.patch) · [Recorded output](https://github.com/Unclouded-Labs/locus/releases/download/v0.1.0-rc.2/setpoint-0.1.1-placement.txt)
 
 ```sh
 locus check --complete lookup --feedback lookup-feedback.toml

@@ -6,7 +6,7 @@ rust-version = "1.89"
 build = "src/onboard/bundle_build.rs"
 description = "Language-agnostic architectural intelligence for agentic software development"
 license = "Apache-2.0"
-repository = "https://github.com/ztripez/locus-preview"
+repository = "https://github.com/Unclouded-Labs/locus"
 
 [dependencies]
 anyhow = "1"
